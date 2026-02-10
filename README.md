@@ -58,9 +58,12 @@ http://localhost:3000
 └── README.md       # Documentation
 ```
 
+## Deployed Link
+https://bhfl-api-zeta.vercel.app/
+
 ## Author
 
-**Your Name**  
+Khyati
 Chitkara University - Class of 2027
 
 ## License
