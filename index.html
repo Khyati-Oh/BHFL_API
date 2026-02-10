@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFHL API Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🧮 BFHL API Calculator</h1>
+            <p>Chitkara University Qualifier 2026</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="card">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('fibonacci')">📊 Fibonacci</button>
+                <button class="tab" onclick="switchTab('prime')">🔢 Prime</button>
+                <button class="tab" onclick="switchTab('lcm')">✖️ LCM</button>
+                <button class="tab" onclick="switchTab('hcf')">➗ HCF</button>
+                <button class="tab" onclick="switchTab('AI')">🤖 AI</button>
+            </div>
+
+            <!-- Input Form -->
+            <form id="calculatorForm" onsubmit="handleSubmit(event)">
+                <!-- Fibonacci Input -->
+                <div id="fibonacci-input" class="input-group">
+                    <label for="fib-value">Enter a Number</label>
+                    <input type="number" id="fib-value" placeholder="e.g., 7" min="0">
+                    <div class="example-hint">Example: Enter 7 to get first 7 Fibonacci numbers</div>
+                </div>
+
+                <!-- Prime Input -->
+                <div id="prime-input" class="input-group" style="display: none;">
+                    <label for="prime-value">Enter Numbers (comma-separated)</label>
+                    <input type="text" id="prime-value" placeholder="e.g., 2,4,7,9,11">
+                    <div class="example-hint">Example: 2,4,7,9,11 → Returns only prime numbers</div>
+                </div>
+
+                <!-- LCM Input -->
+                <div id="lcm-input" class="input-group" style="display: none;">
+                    <label for="lcm-value">Enter Numbers (comma-separated)</label>
+                    <input type="text" id="lcm-value" placeholder="e.g., 12,18,24">
+                    <div class="example-hint">Example: 12,18,24 → LCM is 72</div>
+                </div>
+
+                <!-- HCF Input -->
+                <div id="hcf-input" class="input-group" style="display: none;">
+                    <label for="hcf-value">Enter Numbers (comma-separated)</label>
+                    <input type="text" id="hcf-value" placeholder="e.g., 24,36,60">
+                    <div class="example-hint">Example: 24,36,60 → HCF is 12</div>
+                </div>
+
+                <!-- AI Input -->
+                <div id="AI-input" class="input-group" style="display: none;">
+                    <label for="ai-value">Ask a Question</label>
+                    <textarea id="ai-value" placeholder="e.g., What is the capital of Maharashtra?"></textarea>
+                    <div class="example-hint">Example: What is the capital of Maharashtra? → Mumbai</div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        Calculate
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                        Clear
+                    </button>
+                </div>
+            </form>
+
+            <!-- Health Check Button -->
+            <div style="margin-top: 20px; text-align: center;">
+                <button class="btn btn-secondary" onclick="checkHealth()" style="max-width: 200px;">
+                    🏥 Check API Health
+                </button>
+            </div>
+
+            <!-- Result Display -->
+            <div id="resultCard" class="result-card">
+                <div class="result-title" id="resultTitle"></div>
+                <div class="result-data" id="resultData"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
